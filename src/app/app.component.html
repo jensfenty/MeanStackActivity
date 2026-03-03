@@ -1,0 +1,27 @@
+<p class="app-title">Books Application</p>
+
+<div class="form-card">
+  <input id="newBook" placeholder="Title" />
+  <input id="newDesc" placeholder="Description" />
+  <input id="newPrice" placeholder="Book Price" />
+  <input id="newAuthor" placeholder="Author" />
+  <input id="newGenre" placeholder="Genre" />
+  <button class="btn-add" (click)="addBook()">+ Add Book</button>
+</div>
+
+<div class="book-list">
+  @for (book of books; track book.id) {
+    <div class="book-card">      <div class="book-info">
+        <span class="book-title"><b>Title:</b> {{ book.title }}</span>
+        <span class="book-desc"><b>Description:</b> {{ book.desc }}</span>
+        <div class="book-meta">
+          <span class="book-author"><b>Author:</b> {{ book.author }}</span>
+          <span class="book-genre"><b>Genre:</b> {{ book.genre }}</span>
+          <span class="book-price"><b>Price:</b> ${{ book.price }}</span>
+        </div>
+      </div>
+      <button class="btn-delete" (click)="deleteBook(book.id)">Delete</button>
+    </div>
+  } @empty {    <p class="empty-state">No books available</p>
+  }
+</div>
